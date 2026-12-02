@@ -1,1 +1,111 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARSYPEDIA - Top Up Game</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090d18;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#10182a;border-bottom:1px solid #26344e}
+.logo{font-size:23px;font-weight:900;color:#55aaff}
+.logo span{color:white}
+nav a{color:#ccd5e5;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#122747,#090d18)}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero h1 span{color:#55aaff}
+.hero p{color:#aab7ca;line-height:1.7}
+.tag{color:#55aaff;font-size:12px;font-weight:bold;margin-bottom:15px}
+.container{padding:35px 7%}
+h2{margin-bottom:20px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.game{background:#141e31;border:1px solid #283b5b;border-radius:14px;padding:22px;text-align:center}
+.game .emoji{font-size:35px;margin-bottom:10px}
+.game h3{font-size:17px}
+.game p{font-size:12px;color:#aab7ca;margin-top:7px}
+.panel{background:#141e31;padding:23px;border-radius:15px;border:1px solid #283b5b}
+label{display:block;margin:15px 0 8px;color:#c8d5e8;font-size:13px}
+input,select{width:100%;padding:14px;background:#0b1220;color:white;border:1px solid #344968;border-radius:9px;outline:none}
+button{width:100%;padding:15px;margin-top:20px;border:0;border-radius:9px;background:#2585ed;color:white;font-weight:bold;font-size:15px}
+button:active{opacity:.8}
+.note{font-size:12px;color:#9eacc1;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:28px;color:#8998ae;font-size:12px}
+@media(min-width:700px){.games{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:50px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARSY<span>PEDIA</span></div>
+<nav><a href="#game">Game</a><a href="#order">Order</a></nav>
+</header>
+
+<section class="hero">
+<div class="tag">TOP UP GAME STORE</div>
+<h1>TOP UP GAME<br><span>MUDAH & PRAKTIS.</span></h1>
+<p>Selamat datang di ARSYPEDIA.<br>Pilih game favoritmu dan hubungi admin untuk melakukan pemesanan.</p>
+</section>
+
+<section class="container" id="game">
+<h2>Pilih Game</h2>
+<div class="games">
+<div class="game"><div class="emoji">💎</div><h3>Mobile Legends</h3><p>Diamond MLBB</p></div>
+<div class="game"><div class="emoji">🔥</div><h3>Free Fire</h3><p>Diamond FF</p></div>
+<div class="game"><div class="emoji">🎯</div><h3>PUBG Mobile</h3><p>UC PUBG</p></div>
+<div class="game"><div class="emoji">🎮</div><h3>Roblox</h3><p>Robux</p></div>
+</div>
+</section>
+
+<section class="container" id="order">
+<h2>Form Pemesanan</h2>
+<div class="panel">
+<label>Nama pembeli</label>
+<input id="nama" placeholder="Masukkan nama kamu">
+
+<label>Pilih game</label>
+<select id="gamepilih">
+<option>Mobile Legends</option>
+<option>Free Fire</option>
+<option>PUBG Mobile</option>
+<option>Roblox</option>
+</select>
+
+<label>User ID / Username</label>
+<input id="userid" placeholder="Masukkan ID game">
+
+<label>Nominal yang diinginkan</label>
+<input id="nominal" placeholder="Contoh: 86 Diamond">
+
+<label>Nomor WhatsApp</label>
+<input id="wa" placeholder="Nomor WhatsApp kamu">
+
+<button onclick="pesan()">PESAN SEKARANG</button>
+<p class="note">Pemesanan akan diteruskan ke admin melalui WhatsApp. Pastikan data yang dimasukkan benar. Harga dan ketersediaan akan dikonfirmasi admin.</p>
+</div>
+</section>
+
+<footer>
+<strong>ARSYPEDIA</strong><br>
+Digital Game Store<br><br>
+© 2026 ARSYPEDIA. All Rights Reserved.
+</footer>
+
+<script>
+function pesan(){
+const nama=document.getElementById('nama').value.trim();
+const game=document.getElementById('gamepilih').value;
+const id=document.getElementById('userid').value.trim();
+const nominal=document.getElementById('nominal').value.trim();
+const wa=document.getElementById('wa').value.trim();
+
+if(!nama||!id||!nominal||!wa){
+alert('Lengkapi semua data terlebih dahulu.');
+return;
+}
+const pesan=`Halo ARSYPEDIA, saya ingin memesan:%0A%0ANama: ${encodeURIComponent(nama)}%0AGame: ${encodeURIComponent(game)}%0AID: ${encodeURIComponent(id)}%0ANominal: ${encodeURIComponent(nominal)}%0ANomor WA: ${encodeURIComponent(wa)}`;
+window.open('https://wa.me/6285745237797?text='+pesan,'_blank');
+}
+</script>
+</body>
+</html>
+
